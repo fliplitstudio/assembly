@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121216">
+<title>Assembly guide · FlipLit Studio shadow lamp</title>
+<meta name="description" content="Put your FlipLit shadow lamp together in about 5 minutes: walls, light rod, batteries, glow.">
+<link rel="icon" href="images/logo.webp">
+<style>
+:root{
+  --paper:#f2eee6; --paper2:#e9e3d8; --ink:#121216; --amber:#ffb547; --amber2:#d98f22;
+  --white:#fffdf9; --red:#e2552f; --green:#2f8a4a;
+  --b:2.5px solid var(--ink); --sh:6px 6px 0 var(--ink); --sh-s:4px 4px 0 var(--ink);
+  --head:"Arial Black","Segoe UI Black","Helvetica Neue",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16.5px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(18,18,22,.13) 1px,transparent 1.2px);background-size:22px 22px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:var(--head);font-weight:900;letter-spacing:-.01em;line-height:1.05;margin:0}
+
+/* ---------- masthead ---------- */
+.mast{background:var(--ink);color:var(--paper);border-bottom:var(--b)}
+.mast .wrap{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;padding:28px 16px 30px}
+.mark{width:118px;border:2px solid var(--paper);box-shadow:5px 5px 0 var(--amber)}
+.brand{font-family:var(--head);font-size:30px;line-height:1}
+.brand b{color:var(--amber)}
+.brand small{display:block;font:700 11px/1 var(--mono);letter-spacing:.5em;color:#b9b3a8;margin-top:7px}
+.mast h1{font-size:clamp(34px,8vw,64px);margin:14px 0 10px;text-transform:uppercase}
+.mast h1 span{background:var(--amber);color:var(--ink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mast p{margin:0;color:#d8d2c6;max-width:560px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fact{font:700 12.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:8px 11px;border:2px solid var(--paper);color:var(--paper)}
+.fact.hot{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.pdf{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;
+  background:var(--paper);color:var(--ink);text-decoration:none;padding:12px 14px;border:2px solid var(--paper);box-shadow:4px 4px 0 var(--amber)}
+.pdf:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--amber)}
+@media(max-width:560px){.mast .wrap{grid-template-columns:1fr}.mark{width:92px}}
+
+/* ---------- step ribbon ---------- */
+.rib{position:sticky;top:0;z-index:30;background:var(--amber);border-bottom:var(--b)}
+.rib .wrap{display:flex;gap:6px;align-items:center;height:48px;overflow-x:auto;scrollbar-width:none}
+.rib .wrap::-webkit-scrollbar{display:none}
+.rib b{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-right:6px;white-space:nowrap}
+.rib a{flex:none;width:34px;height:32px;display:grid;place-items:center;text-decoration:none;font:900 15px/1 var(--head);
+  border:2px solid var(--ink);background:var(--white)}
+.rib a.on{background:var(--ink);color:var(--amber)}
+.rib a.done{background:var(--ink);color:var(--paper);text-decoration:line-through}
+@media(max-width:420px){.rib b{display:none}.rib .wrap{justify-content:space-between}}
+
+/* ---------- blocks ---------- */
+main{padding:26px 0 10px}
+.sec{margin:0 0 30px}
+.tagline{display:inline-block;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.14em;
+  background:var(--ink);color:var(--amber);padding:6px 9px;margin-bottom:10px}
+.sec > h2{font-size:clamp(26px,5vw,38px);text-transform:uppercase;margin-bottom:14px}
+.box{background:var(--white);border:var(--b);box-shadow:var(--sh)}
+
+/* what's in the box */
+.kit{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:820px){.kit{grid-template-columns:1.25fr 1fr;align-items:start}}
+.list{display:grid;grid-template-columns:1fr 1fr;border:var(--b);background:var(--white);box-shadow:var(--sh)}
+.li{padding:12px 14px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);font-size:14.5px}
+.li:nth-child(2n){border-right:0}
+.li:nth-last-child(-n+2){border-bottom:0}
+.li .q{font:900 30px/1 var(--head)}
+.li strong{display:block;font-size:15.5px}
+.li.need{background:var(--amber)}
+
+/* warning */
+.warn{display:grid;grid-template-columns:1fr;background:var(--white);border:3px solid var(--ink);box-shadow:var(--sh);
+  background-image:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px);background-size:100% 14px;background-repeat:no-repeat;padding-top:14px}
+@media(min-width:820px){.warn{grid-template-columns:1fr 1fr}}
+.warn .txt{padding:18px}
+.warn h2{font-size:clamp(24px,4.6vw,34px);text-transform:uppercase;margin:4px 0 10px}
+.warn .pic{border-top:2px solid var(--ink);display:flex;align-items:center}
+.fig{position:relative;width:100%}
+@media(min-width:820px){.warn .pic{border-top:0;border-left:2px solid var(--ink)}}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.dd div{border:2px solid var(--ink);padding:10px 12px;font-size:14.5px}
+.dd strong{display:block;font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.dd .y strong{color:var(--green)}.dd .x strong{color:var(--red)}
+
+/* ---------- steps: 2 side by side ---------- */
+.steps{display:grid;gap:26px;grid-template-columns:1fr;align-items:start}
+/* side by side, every box the same size: rows share the tallest box's height and the
+   "done" button sits at the bottom of each box */
+@media(min-width:820px){.steps{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;align-items:stretch}
+  .sb > .pic:not(.night){width:100%;max-width:350px;align-self:center}
+  .sb > .pic.night{width:100%;max-width:380px;align-self:center}
+  .hangrow{grid-template-columns:1fr 120px}}
+.step{position:relative;display:flex;flex-direction:column;background:var(--white);border:var(--b);box-shadow:var(--sh);scroll-margin-top:64px}
+.step.wide{grid-column:1/-1}
+.sh{display:flex;align-items:stretch;border-bottom:var(--b)}
+.n{flex:none;width:58px;display:grid;place-items:center;font:900 30px/1 var(--head);background:var(--amber);border-right:var(--b)}
+.sh h2{font-size:clamp(19px,3.6vw,23px);text-transform:uppercase;padding:13px 14px;align-self:center}
+.sb{padding:14px;flex:1;display:flex;flex-direction:column;gap:12px}
+.sb > ol.do,.sb > .note,.sb > .hangrow{margin:0}
+.sb > .tick{margin-top:auto}
+.links{display:grid;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border:2px solid var(--ink);
+  background:var(--paper);text-decoration:none;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.links a::after{content:"\2192";font:900 16px/1 var(--head)}
+.links a.hot{background:var(--amber)}
+.step.isdone .n{background:var(--ink);color:var(--amber)}
+
+/* pictures */
+.pics{display:grid;gap:10px;grid-template-columns:1fr;align-items:start}
+@media(min-width:480px){.pics.two{grid-template-columns:1fr 1fr}}
+.pic{position:relative;background:var(--paper2);overflow:hidden;
+  background-image:linear-gradient(rgba(18,18,22,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,22,.06) 1px,transparent 1px);background-size:18px 18px}
+.sb > .pic,.pics .pic{border:2px solid var(--ink)}
+.pic img{width:100%}
+.pic.night{background:#0c0c0f}
+.pic .no{position:absolute;left:0;top:0;z-index:2;font:700 11px/1 var(--mono);background:var(--ink);color:var(--paper);padding:5px 7px}
+.short{max-width:220px;margin:0 auto;width:100%}
+.ring{position:absolute;width:13%;aspect-ratio:1;transform:translate(-50%,-50%);border:3px dashed var(--ink);border-radius:50%;pointer-events:none}
+
+/* stickers placed from the 3D scene */
+.tag{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;
+  font:700 clamp(10px,2.3vw,12.5px)/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;
+  background:var(--white);border:2px solid var(--ink);padding:5px 7px;box-shadow:2px 2px 0 var(--ink)}
+.tag.a{background:var(--amber)}
+.tag.l{font:900 clamp(13px,3vw,17px)/1 var(--head);width:1.9em;height:1.9em;padding:0;display:grid;place-items:center;background:var(--amber)}
+.tag.r{transform:translate(16px,-50%)}
+.tag.lft{transform:translate(calc(-100% - 16px),-50%)}
+.tag.up{transform:translate(-50%,calc(-100% - 12px))}
+.tag.dn{transform:translate(-50%,12px)}
+.L{display:inline-grid;place-items:center;width:1.5em;height:1.5em;font:900 .82em/1 var(--head);background:var(--amber);border:2px solid var(--ink);vertical-align:.05em}
+
+/* instructions */
+ol.do{list-style:none;counter-reset:d;padding:0;margin:12px 0 0}
+ol.do li{counter-increment:d;position:relative;padding:0 0 9px 34px;font-size:15.5px}
+ol.do li::before{content:counter(d,decimal-leading-zero);position:absolute;left:0;top:2px;font:700 12px/1 var(--mono);
+  background:var(--ink);color:var(--paper);padding:4px}
+mark{background:linear-gradient(transparent 55%,var(--amber) 55%);color:inherit;padding:0 1px;font-weight:700}
+.note{border:2px solid var(--ink);padding:10px 12px;margin:6px 0 2px;font-size:14.5px;background:var(--paper)}
+.note b:first-child{font:700 11.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;background:var(--ink);color:var(--amber);padding:3px 6px;margin-right:6px}
+.note.red b:first-child{background:var(--red);color:var(--white)}
+.tick{display:block;width:100%;margin-top:12px;padding:12px;font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;
+  background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:var(--sh-s);cursor:pointer}
+.tick:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.step.isdone .tick{background:var(--ink);color:var(--amber)}
+.hangrow{display:grid;gap:12px;grid-template-columns:1fr;margin-top:4px;align-items:start}
+@media(min-width:480px){.hangrow{grid-template-columns:1fr 170px}}
+
+/* help */
+.help{display:grid;gap:12px;grid-template-columns:1fr;align-items:start}
+@media(min-width:820px){.help{grid-template-columns:1fr 1fr}}
+details{background:var(--white);border:var(--b);box-shadow:var(--sh-s)}
+summary{cursor:pointer;list-style:none;padding:13px 14px;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:900 20px/1 var(--head)}
+details[open] summary{border-bottom:2px solid var(--ink);background:var(--amber)}
+details[open] summary::after{content:"\2212"}
+details ul{margin:0;padding:12px 14px 12px 32px;font-size:15px}
+details li{margin:0 0 6px}
+
+footer{background:var(--ink);color:var(--paper);border-top:var(--b);margin-top:30px}
+footer .wrap{padding:28px 16px 40px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer p{margin:6px 0 0;color:#cfc9bd}
+.top{font:700 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--paper);text-decoration:none;border:2px solid var(--paper);padding:10px 12px}
+
+/* ---------- print / PDF ---------- */
+@page{size:A4;margin:9mm}
+@media print{
+  body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rib,.tick,.pdf,.top{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .mast .wrap{padding:14px;grid-template-columns:auto 1fr}
+  .mark{width:84px}
+  .mast h1{font-size:34px;margin:8px 0 6px}
+  main{padding:14px 0 0}
+  .kit{grid-template-columns:1.25fr 1fr;align-items:start}
+  .warn{grid-template-columns:1fr 1fr}
+  .warn .pic{border-top:0;border-left:2px solid var(--ink)}
+  .steps{grid-template-columns:1fr 1fr;grid-auto-rows:auto;align-items:stretch;gap:14px}
+  .extra{display:none!important}
+  .sb > .pic:not(.night){width:100%;max-width:250px;align-self:center}
+  .sb > .pic.night{width:100%;max-width:250px;align-self:center}
+  .hangrow{grid-template-columns:1fr 90px}
+  .pics.two{grid-template-columns:1fr 1fr}
+  .help{grid-template-columns:1fr 1fr}
+  .hangrow{grid-template-columns:1fr 150px}
+  .step,.warn,.kit,details,.list{break-inside:avoid}
+  .step,.warn,.list,.box{box-shadow:3px 3px 0 var(--ink)}
+  .sec{margin-bottom:16px}
+  .tag{margin:0!important}
+  ol.do li{font-size:11.5px;padding-bottom:4px}
+  .note{font-size:11px}
+  .tag{font-size:8.5px;padding:3px 4px}
+  .tag.l{font-size:11px}
+  footer{margin-top:14px}
+  footer .wrap{padding:12px 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <img class="mark" src="images/logo.webp" alt="FlipLit Studio">
+    <div>
+      <div class="brand">Flip<b>Lit</b><small>STUDIO</small></div>
+      <h1>Build your <span>shadow lamp</span></h1>
+      <p>It arrives almost ready. Fit the 4 walls, plug in the light rod, add batteries, and switch on.</p>
+      <div class="facts">
+        <span class="fact hot">~5 minutes</span><span class="fact">7 steps</span><span class="fact">1 screwdriver</span>
+      </div>
+      <a class="pdf" href="FlipLit_assembly_guide.pdf" download>&#8595; Download PDF</a>
+    </div>
+  </div>
+</header>
+
+<nav class="rib" aria-label="Steps">
+  <div class="wrap">
+    <b>Steps</b>
+    <a href="#s1" data-s="1">1</a><a href="#s2" data-s="2">2</a><a href="#s3" data-s="3">3</a><a href="#s4" data-s="4">4</a>
+    <a href="#s5" data-s="5">5</a><a href="#s6" data-s="6">6</a><a href="#s7" data-s="7">7</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- everything you need -->
+  <section class="sec" id="box">
+    <span class="tagline">Check first</span>
+    <h2>Everything you need</h2>
+    <div class="kit">
+      <div class="box pic">
+        <img src="images/parts.webp" alt="The parts: the base, four walls, the light rod and eight screws">
+        <span class="tag l" style="left:28.5%;top:37.7%">T</span>
+        <span class="tag l" style="left:71.5%;top:83.6%">B</span>
+        <span class="tag l" style="left:19.6%;top:73.3%">L</span>
+        <span class="tag l" style="left:80.4%;top:48.0%">R</span>
+        <span class="tag r" style="left:50.0%;top:22.5%">Light rod</span>
+        <span class="tag dn" style="left:76.7%;top:90.2%">8 screws</span>
+      </div>
+      <div class="list">
+        <div class="li"><span class="q">1</span><strong>Base</strong>Picture and switch already inside</div>
+        <div class="li"><span class="q">4</span><strong>Walls</strong>Marked <span class="L">T</span> <span class="L">B</span> <span class="L">L</span> <span class="L">R</span></div>
+        <div class="li"><span class="q">1</span><strong>Light rod</strong>LED already fitted on top</div>
+        <div class="li"><span class="q">8</span><strong>Screws</strong>2 for each wall</div>
+        <div class="li need"><span class="q">+</span><strong>You'll need</strong>A small screwdriver</div>
+        <div class="li need"><span class="q">+</span><strong>You'll need</strong>2 &times; AAA batteries</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- handle with care -->
+  <section class="sec" id="care">
+    <div class="warn">
+      <div class="txt">
+        <span class="tagline">Read this first</span>
+        <h2>Hold walls only by the bottom strip</h2>
+        <p>The fine holes in the walls make your picture, so a bent or cracked wall shows in the light.
+          Every wall has a <mark>solid strip along its bottom</mark>. Hold it there and nowhere else.</p>
+        <div class="dd">
+          <div class="y"><strong>&#10003; Do</strong>Carry walls by the strip, one at a time.</div>
+          <div class="x"><strong>&#10007; Don't</strong>Squeeze, bend or lean on the patterned part.</div>
+        </div>
+      </div>
+      <div class="pic"><div class="fig">
+        <img src="images/hold.webp" alt="A wall with its solid bottom strip highlighted in amber">
+        <span class="tag a" style="left:50.3%;top:82.6%">Hold here</span>
+        <span class="tag" style="left:34.2%;top:44.0%">Hands off</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="steps">
+    <span class="tagline">Let's build</span>
+    <h2>Step by step</h2>
+    <div class="steps">
+
+      <article class="step" id="s1" data-step="1">
+        <div class="sh"><div class="n">1</div><h2>Set the base down</h2></div>
+        <div class="sb">
+          <div class="pic">
+            <img src="images/base.webp" alt="The base from above: picture upright, switch on the left">
+            <span class="tag l" style="left:50.9%;top:6.8%">T</span>
+            <span class="tag l" style="left:50.9%;top:88.1%">B</span>
+            <span class="tag l" style="left:19.9%;top:47.5%">L</span>
+            <span class="tag l" style="left:78.9%;top:47.5%">R</span>
+          </div>
+          <ol class="do">
+            <li>Put the base on a flat table, <mark>picture facing up</mark>.</li>
+            <li>Turn it so the <mark>switch is on your left</mark>. The sides are now
+              <span class="L">T</span> back, <span class="L">B</span> front, <span class="L">L</span> left, <span class="L">R</span> right.</li>
+          </ol>
+          <button class="tick" type="button">Mark step 1 done</button>
+        </div>
+      </article>
+
+      <article class="step" id="s2" data-step="2">
+        <div class="sh"><div class="n">2</div><h2>Find each wall's letter</h2></div>
+        <div class="sb">
+          <div class="pic">
+            <img src="images/letter.webp" alt="Close-up of a wall's bottom strip: the side letter is engraved between the two screw holes">
+            <span class="ring" style="left:50.0%;top:50.3%"></span>
+            <span class="tag a up" style="left:50.0%;top:50.3%">Side letter</span>
+            <span class="tag dn" style="left:27.7%;top:50.3%">Screw hole</span>
+            <span class="tag dn" style="left:72.3%;top:50.3%">Screw hole</span>
+          </div>
+          <ol class="do">
+            <li>Look at the <mark>outside of each wall's bottom strip</mark>. In the middle, between the 2 screw holes,
+              a letter is engraved: <span class="L">T</span>, <span class="L">B</span>, <span class="L">L</span> or <span class="L">R</span>.</li>
+            <li>That letter is the side of the base the wall goes on. Fit it with the letter <mark>facing out and upright</mark>.</li>
+          </ol>
+          <button class="tick" type="button">Mark step 2 done</button>
+        </div>
+      </article>
+
+      <article class="step" id="s3" data-step="3">
+        <div class="sh"><div class="n">3</div><h2>Fit walls T and B</h2></div>
+        <div class="sb">
+          <div class="pics two">
+            <div class="pic"><span class="no">a</span>
+              <img src="images/tb.webp" alt="Lowering the T and B walls onto the base">
+              <span class="tag l" style="left:40.0%;top:23.8%">T</span>
+              <span class="tag l" style="left:65.0%;top:63.8%">B</span>
+            </div>
+            <div class="pic"><span class="no">b</span>
+              <img src="images/screw_tb.webp" alt="Two screws going into each of the T and B walls">
+              <span class="tag a lft" style="left:61.5%;top:89.6%">2 per wall</span>
+            </div>
+          </div>
+          <ol class="do">
+            <li>Holding the strip, lower wall <span class="L">T</span> straight down at the back. The strip slides over the side of the base.</li>
+            <li>Do the same with wall <span class="L">B</span> at the front.</li>
+            <li>Line up the holes and drive <mark>2 screws</mark> into each wall, until the heads sit flat.</li>
+          </ol>
+          <div class="note"><b>Snug, not tight</b>The screws cut their own thread in the plastic. Over-tightening strips it.</div>
+          <button class="tick" type="button">Mark step 3 done</button>
+        </div>
+      </article>
+
+      <article class="step" id="s4" data-step="4">
+        <div class="sh"><div class="n">4</div><h2>Fit walls L and R</h2></div>
+        <div class="sb">
+          <div class="pics two">
+            <div class="pic"><span class="no">a</span>
+              <img src="images/lr.webp" alt="Lowering the L and R walls; the L wall goes over the switch">
+              <span class="tag l" style="left:33.6%;top:41.3%">L</span>
+              <span class="tag l" style="left:63.2%;top:44.2%">R</span>
+              <span class="tag" style="left:33.8%;top:80.1%">Switch</span>
+            </div>
+            <div class="pic"><span class="no">b</span>
+              <img src="images/screw_lr.webp" alt="Two screws going into each of the L and R walls">
+              <span class="tag a up" style="left:17.8%;top:72.8%">2 per wall</span>
+            </div>
+          </div>
+          <ol class="do">
+            <li>Lower wall <span class="L">L</span> on the left. Its <mark>cut-out fits around the switch</mark>.</li>
+            <li>Lower wall <span class="L">R</span> on the right. L and R close over the ends of T and B.</li>
+            <li>Drive the last <mark>4 screws</mark>, 2 in each wall. Snug, not tight.</li>
+          </ol>
+          <button class="tick" type="button">Mark step 4 done</button>
+        </div>
+      </article>
+
+      <article class="step" id="s5" data-step="5">
+        <div class="sh"><div class="n">5</div><h2>Plug in the light rod</h2></div>
+        <div class="sb">
+          <div class="pics two">
+            <div class="pic"><span class="no">a</span>
+              <img src="images/rod.webp" alt="Lowering the light rod into the socket in the middle of the base">
+              <span class="tag a lft" style="left:50.0%;top:32.6%">Rod</span>
+              <span class="tag" style="left:50.0%;top:69.2%">Socket</span>
+            </div>
+            <div class="pic"><span class="no">b</span>
+              <img src="images/turn.webp" alt="Close-up: the thin metal pin beside the LED, turned to point one way">
+              <span class="tag" style="left:62.5%;top:42.0%">Pin</span>
+              <span class="tag a" style="left:20.3%;top:51.6%">Turn</span>
+            </div>
+          </div>
+          <ol class="do">
+            <li>Hold the rod by its <mark>tube</mark>, not by the LED cap on top.</li>
+            <li>Lower it through the open top into the <mark>socket in the middle</mark> of the base, and push it
+              firmly straight down until it stands flat.</li>
+            <li>Switch on and look at the picture. Turn the rod so the <mark>thin metal pin</mark> beside the LED
+              points toward the part of the shadow with the <mark>least detail</mark>, a plain or dark area.
+              The pin casts a thin line, and it hides best there.</li>
+          </ol>
+          <div class="note"><b>Tip</b>The rod can feel stiff the first time. Push straight down, don't rock it, and keep your fingers off the walls.</div>
+          <button class="tick" type="button">Mark step 5 done</button>
+        </div>
+      </article>
+
+      <article class="step" id="s6" data-step="6">
+        <div class="sh"><div class="n">6</div><h2>Add the batteries</h2></div>
+        <div class="sb">
+          <div class="pic">
+            <img src="images/cells.webp" alt="The underside of the lamp: two AAA batteries go into the holder">
+            <span class="tag a dn" style="left:58.2%;top:66.9%">2 &times; AAA</span>
+          </div>
+          <ol class="do">
+            <li>Gently lay the lamp on its side on something soft, like a towel, or hold it up by the base.
+              The battery holder is on the <mark>back</mark> (the underside).</li>
+            <li>Put in <mark>2 AAA batteries</mark>, matching the <b>+</b> and <b>&minus;</b> marks in the holder.</li>
+            <li>Stand the lamp back up on its base.</li>
+          </ol>
+          <div class="note red"><b>Never</b>stand the lamp upside down on its walls. The weight would rest on the delicate tops.</div>
+          <button class="tick" type="button">Mark step 6 done</button>
+        </div>
+      </article>
+
+      <article class="step" id="s7" data-step="7">
+        <div class="sh"><div class="n">7</div><h2>Switch on &amp; enjoy</h2></div>
+        <div class="sb">
+          <div class="pic night">
+            <img src="images/done.webp" alt="The lamp switched on in a dark room, its logo shadows on the table">
+          </div>
+          <div class="hangrow">
+            <ol class="do">
+              <li>Press the switch on the <span class="L">L</span> side and turn off the room lights. Your picture appears all around the lamp.</li>
+              <li><mark>On a table:</mark> a flat, light-coloured surface works best. The darker the room, the sharper the picture.
+                Pick the lamp up by its base, never by the walls.</li>
+              <li><mark>On a wall:</mark> use one nail or screw with a head under 7&nbsp;mm, left about 5&nbsp;mm out of the wall.
+                Hold the lamp <span class="L">T</span> side up, put the keyhole's round end over the head, and let it slide down to lock.</li>
+            </ol>
+            <div class="pic short" style="border:2px solid var(--ink);margin-top:12px">
+              <img src="images/hang.webp" alt="The back of the lamp: the keyhole for hanging it on a wall, T side up">
+              <span class="tag a r" style="left:50.0%;top:24.8%">Keyhole</span>
+              <span class="tag l" style="left:50.0%;top:4.1%">T</span>
+            </div>
+          </div>
+          <button class="tick" type="button">All done!</button>
+        </div>
+      </article>
+      <article class="step extra" aria-label="Help">
+        <div class="sh"><div class="n">?</div><h2>Need a hand?</h2></div>
+        <div class="sb">
+          <p style="margin:0">Most questions are answered here. Tap one to jump to it.</p>
+          <div class="links">
+            <a href="#h-light">The light doesn't come on</a>
+            <a href="#h-faint">The picture looks faint or blurry</a>
+            <a href="#h-line">A line runs through the picture</a>
+            <a href="#h-wall">A wall won't line up with the holes</a>
+            <a href="#h-care">Looking after your lamp</a>
+            <a class="hot" href="FlipLit_assembly_guide.pdf" download>Download this guide as a PDF</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec brk" id="help">
+    <span class="tagline">Help &amp; care</span>
+    <h2>If something's not right</h2>
+    <div class="help">
+      <details id="h-light">
+        <summary>The light doesn't come on</summary>
+        <ul>
+          <li>Check both batteries face the way the <b>+</b> / <b>&minus;</b> marks show, and that they're fresh.</li>
+          <li>Push the rod firmly down into its socket. It must stand flat on the base.</li>
+          <li>Press the switch to the other side.</li>
+        </ul>
+      </details>
+      <details id="h-faint">
+        <summary>The picture looks faint or blurry</summary>
+        <ul>
+          <li>Make the room as dark as you can.</li>
+          <li>Use a flat, light-coloured surface around the lamp.</li>
+          <li>Check the rod is pushed fully down.</li>
+        </ul>
+      </details>
+      <details id="h-line">
+        <summary>A line runs through the picture</summary>
+        <ul>
+          <li>That's the shadow of the rod's thin metal pin. Turn the rod so it falls on the plainest part of the picture (step 5).</li>
+        </ul>
+      </details>
+      <details id="h-wall">
+        <summary>A wall won't line up with the holes</summary>
+        <ul>
+          <li>Check the letter on its strip matches the side: <span class="L">L</span> is the switch side.</li>
+          <li>The letter must face out, and the wall must be pushed all the way down.</li>
+          <li>Loosen the other screws a little, line everything up, then tighten them all gently.</li>
+        </ul>
+      </details>
+      <details id="h-care">
+        <summary>Looking after your lamp</summary>
+        <ul>
+          <li>Keep it out of direct sun and away from heaters. The plastic can soften in heat, for example in a hot car.</li>
+          <li>Dust it with a soft, dry brush. No water or cleaning sprays.</li>
+          <li>Take the batteries out if you won't use it for a while, so they can't leak.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand">Flip<b>Lit</b><small>STUDIO</small></div>
+      <p>Thank you for choosing a FlipLit lamp. Enjoy the glow.</p>
+    </div>
+    <a class="top" href="#">&uarr; Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY = "fliplit-guide-done-v2", done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  var steps = document.querySelectorAll(".step"), dots = document.querySelectorAll(".rib a");
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function paint(){
+    steps.forEach(function(s){
+      var n = s.dataset.step, b = s.querySelector(".tick");
+      s.classList.toggle("isdone", !!done[n]);
+      if (b) b.textContent = done[n] ? "✓ Done" : (n === "7" ? "All done!" : "Mark step " + n + " done");
+    });
+    dots.forEach(function(d){ d.classList.toggle("done", !!done[d.dataset.s]); });
+  }
+  steps.forEach(function(s){
+    var b = s.querySelector(".tick");
+    if (!b) return;
+    b.addEventListener("click", function(){
+      var n = s.dataset.step;
+      done[n] = !done[n]; save(); paint();
+      if (done[n]) {
+        var next = document.getElementById("s" + (+n + 1)) || document.getElementById("help");
+        if (next) setTimeout(function(){ next.scrollIntoView({behavior: "smooth", block: "start"}); }, 250);
+      }
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var n = e.target.dataset.step;
+        dots.forEach(function(d){ d.classList.toggle("on", d.dataset.s === n); });
+      });
+    }, {rootMargin: "-40% 0px -55% 0px"});
+    steps.forEach(function(s){ io.observe(s); });
+  }
+  paint();
+  // keep every sticker inside its picture on narrow screens
+  var tags = document.querySelectorAll(".tag");
+  function clamp(){
+    tags.forEach(function(t){
+      t.style.marginLeft = t.style.marginTop = "0px";
+      var r = t.getBoundingClientRect(), s = t.parentElement.getBoundingClientRect(), dx = 0, dy = 0;
+      if (!s.height) return;
+      if (r.left < s.left + 5) dx = s.left + 5 - r.left; else if (r.right > s.right - 5) dx = s.right - 5 - r.right;
+      if (r.top < s.top + 5) dy = s.top + 5 - r.top; else if (r.bottom > s.bottom - 5) dy = s.bottom - 5 - r.bottom;
+      t.style.marginLeft = dx + "px"; t.style.marginTop = dy + "px";
+    });
+  }
+  document.querySelectorAll(".pic img").forEach(function(i){ i.addEventListener("load", clamp); });
+  window.addEventListener("resize", clamp);
+  window.addEventListener("load", clamp);
+  window.addEventListener("beforeprint", clamp);
+  // the help links open the answer they jump to
+  document.querySelectorAll('.links a[href^="#h-"]').forEach(function(a){
+    a.addEventListener("click", function(){ var d = document.querySelector(a.getAttribute("href")); if (d) d.open = true; });
+  });
+  clamp();
+})();
+</script>
+</body>
+</html>
